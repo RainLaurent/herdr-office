@@ -1,0 +1,12 @@
+{
+  "layout:agent-office": {
+    "cmd-shift-h": "agent-office.toggle",
+    "cmd-b": "agent-office.toggle"
+  },
+  "mod:agent-office": {
+    "cmd-w": "agent-office.ignore",
+    "cmd-shift-w": "agent-office.ignore",
+    "cmd-d": "agent-office.ignore",
+    "cmd-shift-d": "agent-office.ignore"
+  }
+}

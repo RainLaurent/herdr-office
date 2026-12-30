@@ -1,0 +1,267 @@
+{
+  "id": "root",
+  "type": "column",
+  "title": "Agent Office",
+  "titlebar": "none",
+  "traffic_lights": [
+    14,
+    15
+  ],
+  "background": "chrome",
+  "terminal_padding": [
+    6,
+    14
+  ],
+  "options": {
+    "terminal_font": {
+      "kind": "choice",
+      "label": "终端字号",
+      "description": "房间里终端的字号，会再乘以整体缩放。默认跟随 Herdr 的设置。",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": "默认"
+        },
+        {
+          "value": "11",
+          "label": "11"
+        },
+        {
+          "value": "12",
+          "label": "12"
+        },
+        {
+          "value": "13",
+          "label": "13"
+        },
+        {
+          "value": "14",
+          "label": "14"
+        },
+        {
+          "value": "16",
+          "label": "16"
+        }
+      ],
+      "set": {
+        "11": {
+          "root": {
+            "font_size": 11
+          }
+        },
+        "12": {
+          "root": {
+            "font_size": 12
+          }
+        },
+        "13": {
+          "root": {
+            "font_size": 13
+          }
+        },
+        "14": {
+          "root": {
+            "font_size": 14
+          }
+        },
+        "16": {
+          "root": {
+            "font_size": 16
+          }
+        }
+      }
+    },
+    "desks": {
+      "kind": "choice",
+      "label": "工位样式",
+      "description": "紧凑只显示标题和状态。",
+      "default": "standard",
+      "choices": [
+        {
+          "value": "standard",
+          "label": "标准"
+        },
+        {
+          "value": "compact",
+          "label": "紧凑"
+        }
+      ]
+    },
+    "idle": {
+      "kind": "switch",
+      "label": "显示空闲 agent",
+      "description": "关闭后只显示空闲的数量。",
+      "default": true
+    },
+    "helpers": {
+      "kind": "switch",
+      "label": "显示子 agent",
+      "description": "在工位下面显示它启动的子 agent。",
+      "default": true
+    },
+    "machines": {
+      "kind": "switch",
+      "label": "显示机器栏",
+      "description": "总览顶部的本机和远程机器。",
+      "default": true
+    },
+    "follow": {
+      "kind": "switch",
+      "label": "自动进入房间",
+      "description": "点通知或用快捷键切换 agent 时，从总览进入它的终端。",
+      "default": true
+    },
+    "pane_gaps": {
+      "kind": "choice",
+      "label": "分屏间距",
+      "description": "房间里分屏之间的距离。",
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": "关"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        },
+        {
+          "value": "8",
+          "label": "8"
+        }
+      ],
+      "set": {
+        "4": {
+          "office-room": {
+            "content": {
+              "pane": {
+                "gap": 4
+              }
+            }
+          }
+        },
+        "8": {
+          "office-room": {
+            "content": {
+              "pane": {
+                "gap": 8
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "children": [
+    {
+      "id": "office-bar",
+      "type": "block",
+      "size": {
+        "px": 44
+      },
+      "window_drag": true,
+      "content": {
+        "mod": "agent-office",
+        "props": {
+          "part": "bar",
+          "config": {
+            "defaults": {
+              "folder": "~",
+              "agent": [
+                "claude"
+              ],
+              "args": [],
+              "env": {},
+              "task": null
+            },
+            "machines": {},
+            "groups": [
+              {
+                "name": "日报组",
+                "machine": null,
+                "folder": "~",
+                "agent": [
+                  "claude"
+                ],
+                "args": [],
+                "env": {},
+                "task": null
+              },
+              {
+                "name": "Review组",
+                "machine": null,
+                "folder": "~",
+                "agent": [
+                  "claude"
+                ],
+                "args": [],
+                "env": {},
+                "task": null
+              },
+              {
+                "name": "测试服e2e组",
+                "machine": null,
+                "folder": "~",
+                "agent": [
+                  "claude"
+                ],
+                "args": [],
+                "env": {},
+                "task": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "office-view",
+      "type": "stack",
+      "active": "office-floor",
+      "children": [
+        {
+          "id": "office-floor",
+          "type": "block",
+          "background": "canvas",
+          "content": {
+            "mod": "agent-office",
+            "props": {
+              "part": "floor"
+            }
+          }
+        },
+        {
+          "id": "office-room",
+          "type": "block",
+          "background": "border",
+          "content": {
+            "tab": "active",
+            "pane": {
+              "gap": 1,
+              "background": "background",
+              "lone": true,
+              "focus_lone": false,
+              "veil": 0.15,
+              "border": {
+                "width": 1,
+                "color": "background"
+              },
+              "focus": {
+                "width": 1,
+                "color": "accent"
+              },
+              "header": {
+                "content": {
+                  "mod": "sheet-pane"
+                },
+                "program_background": true,
+                "height": 32
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
