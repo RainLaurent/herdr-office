@@ -2,6 +2,8 @@
 
 一个 [Herdr](https://herdr.dev) 桌面 app 的 layout：总览页上，一个组是一个房间，一个 agent 是一个工位，能直接看到谁在工作、谁已完成、谁空闲、谁需要你。点工位进入它的终端。
 
+![Agent Office 总览](preview.png)
+
 - **固定组和临时组**：固定组没开工时也会显示；临时组可以随时设为固定。
 - **选择 agent**：从 Herdr 支持且已安装的 agent 里选，可以记为组的默认。
 - **远程机器**：总览顶部显示本机和远程机器，可以在任意一台上开组。
@@ -47,3 +49,5 @@ herdr-app do layout.switch '{"name":"agent-office"}'
 ## 权限
 
 这个 mod 会启动你选的 agent，在远程机器上运行 `sh` 读取主目录，并在固定或取消固定组、修改组的默认 agent 时改写 layout 文件。
+
+想让 agent 从头做一份，见 [RECIPE.md](RECIPE.md)。
